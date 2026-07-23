@@ -12,6 +12,7 @@ export const readModelClaimRefSchema = z.object({
   publicEvidenceState: publicEvidenceStateSchema,
   originalValue: z.string().trim().min(1),
   originalUnit: z.string().trim().min(1).optional(),
+  sourceIds: z.array(identifier).min(1),
 });
 
 export const readModelFactSchema = z.object({
@@ -128,11 +129,14 @@ const sourceById = new Map(
 const claimRef = (claimId: string) => {
   const claim = claimById.get(claimId);
   if (!claim) throw new Error(`Read model claim not found: ${claimId}`);
+  const sourceIds = claim.provenance.origin === "source" ? [claim.provenance.sourceId] : [];
+  if (sourceIds.length === 0) throw new Error(`Read model claim has no source provenance: ${claimId}`);
   return {
     claimId,
     publicEvidenceState: claim.publicEvidenceState,
     originalValue: claim.value.rawValue,
     ...(claim.value.rawUnit ? { originalUnit: claim.value.rawUnit } : {}),
+    sourceIds,
   };
 };
 

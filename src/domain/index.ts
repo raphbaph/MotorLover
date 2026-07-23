@@ -5,5 +5,6 @@ export * from "./common";
 export * from "./conflicts";
 export * from "./entities";
 export * from "./release-packets";
+export * from "./reviews";
 export * from "./sources";
 export * from "./workflow";

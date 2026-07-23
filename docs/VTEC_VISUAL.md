@@ -22,14 +22,17 @@ not a traced or redistributed Honda figure.
 
 ## Accessibility and interaction
 
-- Low-lift and high-lift states are native keyboard buttons with
-  `aria-pressed` and a polite live region.
+- Low-lift and high-lift states are native keyboard buttons in a labelled
+  fieldset with `aria-pressed` and an explicit operating-state announcement.
+- Each state includes a text ledger for valve control and center-profile
+  behavior, so the explanation does not depend on motion or color.
 - The explanatory note remains visible without interaction.
 - Global reduced-motion CSS disables transitions for users who request it.
 
 ## Review status
 
-Ready for independent mechanical review in WP‑13. The visual must not be
+WP‑10 implementation is complete and ready for independent mechanical review
+in WP‑13. The visual must not be
 treated as release-cleared until its state description is checked against the
 registered technical sources and the rights review confirms that no protected
 figure has been reproduced.

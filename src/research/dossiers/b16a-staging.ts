@@ -107,6 +107,20 @@ const stagedClaims = [
     audit,
   }),
   stageClaim({
+    id: "claim-b16a-compression-ratio-global-history",
+    subject: { kind: "entity", entityId: "engine-variant-honda-b16a" },
+    predicate: "compression-ratio",
+    value: { kind: "measurement", rawValue: "10.5", rawUnit: ":1", normalized: { value: 10.5, unit: "ratio" } },
+    qualifiers: [{ kind: "market", value: "Japan" }, { kind: "custom", label: "source-context", value: "Honda global technology history discussion" }],
+    provenance: sourceProvenance("source-honda-b16a-en", "en", [
+      sourceLocator("section", "A Host of Technologies Contributing to Later Engines", "The global B16A history page reports a 10.5:1 compression ratio; revision/application scope requires review."),
+    ]),
+    workflowState: "research-assembly",
+    publicEvidenceState: "disputed",
+    reviewNotes: ["Preserve as a separate source value; do not overwrite the 1989 Japanese Integra XSi table."],
+    audit,
+  }),
+  stageClaim({
     id: "claim-b16a-fuel-system-japan-1989",
     subject: { kind: "entity", entityId: "engine-variant-honda-b16a" },
     predicate: "fuel-system",
@@ -457,6 +471,26 @@ export const validatedB16aStagingDossier = b16aStagingDossierSchema.parse({
   applications: stagedApplications,
   claims: stagedClaims,
   conflicts: [
+    {
+      id: "conflict-b16a-compression-ratio-context",
+      title: "Compression ratio differs by source context",
+      claimIds: ["claim-b16a-compression-ratio-japan-1989", "claim-b16a-compression-ratio-global-history"],
+      contextComparison: [
+        {
+          claimId: "claim-b16a-compression-ratio-japan-1989",
+          contextMatches: false,
+          notes: "Japan 1989 Integra XSi specification table reports 10.2:1.",
+        },
+        {
+          claimId: "claim-b16a-compression-ratio-global-history",
+          contextMatches: false,
+          notes: "Honda global technology history reports 10.5:1 without an equivalent 1989 Integra XSi table qualifier.",
+        },
+      ],
+      blocksRelease: true,
+      publicExplanation: "Both values remain visible until the revision and application scope of the global 10.5:1 value is reopened. MotorLover will not generalize either value across the B16A family.",
+      workflowState: "research-assembly",
+    },
     {
       id: "conflict-b16a-civic-introduction-context",
       title: "Civic application date differs by source context",

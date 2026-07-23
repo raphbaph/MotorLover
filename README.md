@@ -10,11 +10,16 @@ and first B16A dossier brief are in:
 
 ## Current implementation
 
-WP‑01 through WP‑09 are implemented: runtime-validated TypeScript contracts, a
+WP‑01 through WP‑10 are implemented, with the first WP‑11/WP‑12 workflow
+foundation in place: runtime-validated TypeScript contracts, a
 bounded source registry and inventory, a provisionally approved B16A ontology,
-a source-linked staging dossier, a stable read model, and a responsive public
-reference page. This is still research-stage work; it is not a publishable
-B16A dossier.
+a source-linked staging dossier, a stable read model, a responsive public
+reference page, an accessible VTEC teaching visual, and an append-only workflow
+history for research, review, owner release, and publication. The first
+persistence slice now includes a PostgreSQL migration and a local repository
+adapter for immutable staging/publication tests. WP‑13 now has a recorded
+adversarial review with a compression-ratio conflict and explicit blockers.
+This is still research-stage work; it is not a publishable B16A dossier.
 
 ```sh
 npm install
@@ -34,5 +39,8 @@ Key artifacts:
 - [B16A read model](src/read-model/b16a.ts)
 - [B16A narrative draft](src/research/dossiers/b16a-narrative.ts)
 - [VTEC visual handoff](docs/VTEC_VISUAL.md)
+- [Persistence foundation](docs/PERSISTENCE.md)
+- [B16A adversarial review](research/reviews/b16a-adversarial-review.md)
+- [B16A owner release packet](src/research/release-packets/b16a-owner-release.ts)
 - [Domain glossary](docs/DOMAIN_GLOSSARY.md)
 - [Domain decisions](docs/DECISIONS.md)

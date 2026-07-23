@@ -1,10 +1,39 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import type { B16aReadModel } from "../read-model/b16a";
 
 type MechanismMode = "low" | "high";
+
+const mechanismStates: Record<
+  MechanismMode,
+  {
+    label: string;
+    threshold: string;
+    caption: string;
+    points: ReadonlyArray<{ label: string; value: string }>;
+  }
+> = {
+  low: {
+    label: "Low-lift state",
+    threshold: "Below the switch window",
+    caption: "Outer low-lift profiles operate the valves; the center lobe spins in lost motion.",
+    points: [
+      { label: "Valve control", value: "Outer low-lift lobes" },
+      { label: "Center profile", value: "Waiting in lost motion" },
+    ],
+  },
+  high: {
+    label: "High-lift state",
+    threshold: "Approx. 4,800–5,200 rpm window",
+    caption: "Hydraulic pins join the rocker arms; the center high-lift profile takes control.",
+    points: [
+      { label: "Valve control", value: "Center high-lift lobe" },
+      { label: "Rocker group", value: "Joined by oil pressure" },
+    ],
+  },
+};
 
 function EvidenceTag({ state }: { state: string }) {
   return <span className={`evidence-tag evidence-${state}`}>{state.replaceAll("-", " ")}</span>;
@@ -14,15 +43,40 @@ function ClaimRefs({ refs }: { refs: B16aReadModel["atAGlance"][number]["claimRe
   return (
     <span className="claim-refs" aria-label="Evidence references">
       {refs.map((ref) => (
-        <EvidenceTag key={ref.claimId} state={ref.publicEvidenceState} />
+        <span className="claim-ref-item" key={ref.claimId} title={`${ref.originalValue}${ref.originalUnit ? ` ${ref.originalUnit}` : ""} · ${ref.publicEvidenceState.replaceAll("-", " ")}`}>
+          <EvidenceTag state={ref.publicEvidenceState} />
+          {ref.sourceIds.map((sourceId, index) => (
+            <a className="claim-source-link" href={`#source-${sourceId}`} key={sourceId} aria-label={`Open source ${index + 1} for claim ${ref.claimId}`}>
+              ↗
+            </a>
+          ))}
+        </span>
       ))}
     </span>
   );
 }
 
 function SourceDrawer({ model }: { model: B16aReadModel }) {
+  const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    const syncOpenState = () => {
+      if (!window.location.hash.startsWith("#source-")) return;
+
+      setIsOpen(true);
+      const targetId = window.location.hash.slice(1);
+      window.requestAnimationFrame(() => {
+        document.getElementById(targetId)?.scrollIntoView({ block: "center" });
+      });
+    };
+
+    syncOpenState();
+    window.addEventListener("hashchange", syncOpenState);
+    return () => window.removeEventListener("hashchange", syncOpenState);
+  }, []);
+
   return (
-    <details className="source-drawer" id="sources">
+    <details className="source-drawer" id="sources" open={isOpen} onToggle={(event) => setIsOpen(event.currentTarget.open)}>
       <summary>
         <span>Source drawer</span>
         <span className="summary-meta">{model.sources.length} registered sources · provenance stays visible</span>
@@ -30,7 +84,7 @@ function SourceDrawer({ model }: { model: B16aReadModel }) {
       </summary>
       <div className="source-drawer-body">
         {model.sources.map((source, index) => (
-          <article className="source-row" key={source.id}>
+          <article className="source-row" id={`source-${source.id}`} key={source.id}>
             <div className="source-index">0{index + 1}</div>
             <div>
               <p className="source-publisher">{source.publisher} · {source.language}</p>
@@ -50,20 +104,23 @@ function SourceDrawer({ model }: { model: B16aReadModel }) {
 function MechanismVisual() {
   const [mode, setMode] = useState<MechanismMode>("low");
   const isHigh = mode === "high";
+  const state = mechanismStates[mode];
 
   return (
-    <div className="mechanism-card">
+    <div className="mechanism-card" aria-labelledby="mechanism-visual-title">
       <div className="mechanism-heading">
         <div>
           <p className="section-kicker">A simplified teaching visual</p>
-          <h3>Three lobes. One decisive join.</h3>
+          <h3 id="mechanism-visual-title">Three lobes. One decisive join.</h3>
+          <p className="mechanism-current-state" aria-live="polite">{state.label} <span>·</span> {state.threshold}</p>
         </div>
-        <div className="mode-switch" role="group" aria-label="VTEC operating mode">
-          <button type="button" aria-pressed={!isHigh} className={!isHigh ? "is-active" : ""} onClick={() => setMode("low")}>Low lift</button>
-          <button type="button" aria-pressed={isHigh} className={isHigh ? "is-active" : ""} onClick={() => setMode("high")}>High lift</button>
-        </div>
+        <fieldset className="mode-switch">
+          <legend className="visually-hidden">VTEC operating mode</legend>
+          <button type="button" aria-pressed={!isHigh} aria-controls="mechanism-stage" className={!isHigh ? "is-active" : ""} onClick={() => setMode("low")}>Low lift</button>
+          <button type="button" aria-pressed={isHigh} aria-controls="mechanism-stage" className={isHigh ? "is-active" : ""} onClick={() => setMode("high")}>High lift</button>
+        </fieldset>
       </div>
-      <div className={`mechanism-stage mechanism-${mode}`} aria-live="polite">
+      <div id="mechanism-stage" className={`mechanism-stage mechanism-${mode}`} role="img" aria-label={`${state.label}: ${state.caption}`} aria-describedby="mechanism-note">
         <div className="cam-label cam-left">LOW</div>
         <div className="cam-label cam-center">HIGH</div>
         <div className="cam-label cam-right">LOW</div>
@@ -85,10 +142,18 @@ function MechanismVisual() {
         </div>
         <div className="mechanism-caption">
           <span className="caption-dot" />
-          {isHigh ? "Hydraulic pins join the rocker arms; the center high-lift profile takes control." : "Outer low-lift profiles operate the valves; the center lobe spins in lost motion."}
+          {state.caption}
         </div>
       </div>
-      <p className="diagram-note">Simplified: one intake or exhaust trio is shown. The real engine uses corresponding arrangements on both sides.</p>
+      <div className="mechanism-state-grid" aria-live="polite">
+        {state.points.map((point) => (
+          <div className="mechanism-state-point" key={point.label}>
+            <span>{point.label}</span>
+            <strong>{point.value}</strong>
+          </div>
+        ))}
+      </div>
+      <p className="diagram-note" id="mechanism-note">Simplified: one intake or exhaust trio is shown. The real engine uses corresponding arrangements on both sides. Cam, rocker, pin, and valve geometry are schematic, not to scale.</p>
     </div>
   );
 }
@@ -104,6 +169,7 @@ export function B16ADossier({ model }: { model: B16aReadModel }) {
         <nav className="site-nav" aria-label="Primary navigation">
           <a href="#at-a-glance">The dossier</a>
           <a href="#applications">Applications</a>
+          <a href="#conflicts">Review</a>
           <a href="#sources">Sources</a>
         </nav>
         <span className="header-status"><span className="status-dot" /> Preview dossier 01</span>
@@ -255,8 +321,24 @@ export function B16ADossier({ model }: { model: B16aReadModel }) {
           </div>
         </section>
 
+        <section className="conflict-section dossier-section" id="conflicts" aria-labelledby="conflicts-title">
+          <div className="section-intro">
+            <p className="eyebrow"><span>09</span> Review ledger</p>
+            <h2 id="conflicts-title">Where the record disagrees</h2>
+            <p className="section-lead">Conflicting evidence stays attached to its context. A disclosed disagreement is not silently flattened into one confident number.</p>
+          </div>
+          <div className="conflict-list">
+            {model.conflicts.map((conflict, index) => (
+              <article className={`conflict-row ${conflict.blocksRelease ? "conflict-blocking" : ""}`} key={conflict.id}>
+                <div className="conflict-index"><span>0{index + 1}</span><strong>{conflict.blocksRelease ? "Release blocker" : "Disclosed"}</strong></div>
+                <div className="conflict-copy"><h3>{conflict.title}</h3><p>{conflict.explanation}</p><small>{conflict.claimIds.length} claims compared · preserved in review history</small></div>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section className="variant-section dossier-section" id="variants" aria-labelledby="variants-title">
-          <div className="variant-heading"><div><p className="eyebrow"><span>09</span> Boundaries</p><h2 id="variants-title">Variant map</h2></div><p>Official codes matter. A new trim does not.</p></div>
+          <div className="variant-heading"><div><p className="eyebrow"><span>10</span> Boundaries</p><h2 id="variants-title">Variant map</h2></div><p>Official codes matter. A new trim does not.</p></div>
           <div className="variant-list">{model.variants.map((variant) => <article className="variant-row" key={variant.id}><div className="variant-code">{variant.code}</div><div className="variant-name"><h3>{variant.label}</h3><p>{variant.boundaryNote}</p></div><span className="variant-arrow">→</span></article>)}</div>
         </section>
 

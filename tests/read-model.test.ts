@@ -17,6 +17,7 @@ describe("B16A dossier read model", () => {
     expect(power?.originalValue).toBe("160");
     expect(power?.originalUnit).toBe("PS");
     expect(power?.publicEvidenceState).toBe("verified");
+    expect(power?.sourceIds).toEqual(["source-honda-sports-drive-b16a-jp"]);
   });
 
   it("labels calculated metrics and retains their input claim IDs", () => {
@@ -31,7 +32,7 @@ describe("B16A dossier read model", () => {
   });
 
   it("keeps conflicts, unknowns, and media rights visible in the model", () => {
-    expect(b16aReadModel.conflicts).toHaveLength(2);
+    expect(b16aReadModel.conflicts).toHaveLength(3);
     expect(b16aReadModel.unknowns).toHaveLength(3);
     expect(b16aReadModel.mediaRightsNote).toMatch(/per-asset/);
   });

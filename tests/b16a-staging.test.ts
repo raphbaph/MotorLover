@@ -8,7 +8,7 @@ import {
 describe("B16A staging dossier", () => {
   it("contains source-linked claims for the bounded Japanese applications", () => {
     expect(validatedB16aStagingDossier.applications).toHaveLength(3);
-    expect(validatedB16aStagingDossier.claims).toHaveLength(17);
+    expect(validatedB16aStagingDossier.claims).toHaveLength(18);
     expect(validatedB16aStagingDossier.claims.every((claim) => claim.provenance.origin === "source")).toBe(true);
   });
 
@@ -27,7 +27,7 @@ describe("B16A staging dossier", () => {
   });
 
   it("keeps unresolved source conflicts and unknowns visible", () => {
-    expect(validatedB16aStagingDossier.conflicts).toHaveLength(2);
+    expect(validatedB16aStagingDossier.conflicts).toHaveLength(3);
     expect(validatedB16aStagingDossier.unknowns).toHaveLength(3);
     expect(validatedB16aStagingDossier.claims.find((claim) => claim.id === "claim-b16a-application-civic-1991")?.publicEvidenceState).toBe("disputed");
   });
