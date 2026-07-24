@@ -370,6 +370,41 @@ const sourceInventoryCandidates = [
   {
     record: {
       source: {
+        id: "source-automotive-engineering-b16a-1989",
+        publisher: "Automotive Engineering (period reprint)",
+        title: "New valve technology from Honda",
+        canonicalUrl: "https://dwolsten.tripod.com/articles/aug89.html",
+        publicationDate: "1989-08-01",
+        retrievalDate: "2026-07-24",
+        sourceLanguage: "en",
+        sourceType: "period-technical-journalism",
+        authorityContext: "Period trade-publication reprint covering the first Japanese B16A launch context.",
+        coverage: { geographies: ["Japan"], modelYears: "1989 launch context" },
+        accessMethod: "public-web",
+        reuseStatus: "citation-only",
+        archivalStatus: "metadata-only",
+        refreshPolicy: "Reopen the period article and original publication chain before approval.",
+        knownLimitations: ["The page is a reprint hosted on a third-party site; original publication chain and reuse terms need verification."],
+        registeredAt: "2026-07-24T00:00:00.000Z",
+      },
+      inclusionReason: "Period professional journalism corroborating the 1989 B16A launch ratio and JIS net rating context.",
+      coverageQuestions: ["Does a period source corroborate 10.2:1 and 120 kW JIS net?", "Which rating-standard language was used?"],
+      discoveryLocators: [{ kind: "section", value: "Opening B16A specification paragraphs", note: "Reopen the original Automotive Engineering issue before using as final evidence." }],
+      rightsAssessment: {
+        status: "unknown",
+        textUse: "fact-extraction-and-citation",
+        mediaUse: "unknown",
+        assessedAt: "2026-07-24T00:00:00.000Z",
+        assessedBy: "owner-raphael",
+        notes: "The reprint is a lead for facts and context; original publication rights and hosting provenance require verification.",
+      },
+    },
+    status: "lead-needs-reopen",
+    researchRoles: ["rating", "core-architecture", "historical-context"],
+  },
+  {
+    record: {
+      source: {
         id: "source-jstage-vtec-mechanism-1989",
         publisher: "Japan Society of Precision Engineering / J-STAGE",
         title: "Honda Variable Valve Timing & Lift Mechanism",
@@ -545,7 +580,7 @@ const sourceInventoryCandidates = [
 
 export const b16aSourceInventory = sourceInventorySchema.parse({
   inventoryVersion: "1.0.0",
-  compiledAt: "2026-07-23T00:00:00.000Z",
+  compiledAt: "2026-07-24T00:00:00.000Z",
   entries: [
     ...b16aSourceRegistry.records.map((record) => ({
       record: {

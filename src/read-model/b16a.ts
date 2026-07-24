@@ -232,7 +232,7 @@ export const b16aReadModel = b16aReadModelSchema.parse({
       paragraphs: [
         {
           id: "how-vtec-works-intro",
-          text: "At lower engine speeds, the outer low-lift lobes operate the valves while the center high-lift lobe spins without controlling them. Hydraulic pins can join the three rocker arms, transferring the center profile to the valves for high-rpm operation.",
+          text: "At lower engine speeds, the outer low-lift lobes operate the valves while the center high-lift lobe spins without controlling them. Hydraulic pins can join the three rocker arms, transferring the center profile to the valves for high-rpm operation. Honda reports an approximate 4,800–5,200 rpm operating range, with the ECU also sensing engine load and vehicle speed.",
           claimRefs: [claimRef("claim-b16a-vtec-hydraulic-switching"), claimRef("claim-b16a-vtec-switch-range")],
         },
       ],

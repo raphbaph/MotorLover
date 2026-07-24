@@ -43,18 +43,18 @@ const transitions: Record<WorkflowState, readonly WorkflowState[]> = {
   rejected: [],
 };
 
-type WorkflowEventInput = {
+export type WorkflowEventInput = {
   eventId: string;
   actor: Actor;
   at: string;
   reason: string;
 };
 
-type StartWorkflowInput = WorkflowEventInput & {
+export type StartWorkflowInput = WorkflowEventInput & {
   subjectId: string;
 };
 
-type TransitionWorkflowInput = WorkflowEventInput & {
+export type TransitionWorkflowInput = WorkflowEventInput & {
   to: WorkflowState;
   releasePacket?: ReleasePacket;
 };

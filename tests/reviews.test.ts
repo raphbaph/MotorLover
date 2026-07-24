@@ -48,6 +48,11 @@ describe("adversarial review contracts", () => {
       claimId: "claim-b16a-compression-ratio-japan-1989",
       originalValue: { kind: "measurement", rawValue: "10.2", rawUnit: ":1", normalized: { value: 10.2, unit: "ratio" } },
       correctedValue: { kind: "measurement", rawValue: "10.2", rawUnit: ":1", normalized: { value: 10.2, unit: "ratio" } },
+      originalQualifiers: [{ kind: "market", value: "Japan" }],
+      correctedQualifiers: [
+        { kind: "market", value: "Japan" },
+        { kind: "custom", label: "source-context", value: "1989 Japanese Integra XSi launch table" },
+      ],
       reason: "Keep the 10.2:1 value qualified to the 1989 Japanese Integra XSi context; do not generalize it.",
       actor: reviewer,
       createdAt: "2026-07-23T05:00:00.000Z",
@@ -55,6 +60,11 @@ describe("adversarial review contracts", () => {
 
     expect(corrected.findings[0]?.status).toBe("corrected");
     expect(corrected.diffs[0]?.originalValue.rawValue).toBe("10.2");
+    expect(corrected.diffs[0]?.correctedQualifiers).toContainEqual({
+      kind: "custom",
+      label: "source-context",
+      value: "1989 Japanese Integra XSi launch table",
+    });
     expect(corrected.blockers).toEqual([]);
   });
 

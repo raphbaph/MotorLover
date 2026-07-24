@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { validatedB16aPhase0Fixture } from "../src/domain/fixtures/b16a-phase-0.js";
 import { releasePacketSchema, type ReleasePacket } from "../src/domain/release-packets.js";
 import { startWorkflow, transitionWorkflow } from "../src/domain/workflow.js";
+import type { DossierRepository } from "../src/persistence/contracts.js";
 import { MemoryDossierRepository } from "../src/persistence/memory-repository.js";
 
 const researcher = { id: "researcher-persistence", displayName: "Persistence researcher", role: "researcher" as const };
@@ -27,8 +28,8 @@ const releasePacket = (ownerDecision: "pending" | "approved" = "pending"): Relea
 });
 
 describe("versioned persistence boundary", () => {
-  it("round-trips the complete fixture without flattening staging history", () => {
-    const repository = new MemoryDossierRepository();
+  it("round-trips the complete fixture without flattening staging history", async () => {
+    const repository: DossierRepository = new MemoryDossierRepository();
     const workflow = startWorkflow({
       subjectId: "dossier-b16a",
       eventId: "persistence-event-start",
@@ -36,7 +37,7 @@ describe("versioned persistence boundary", () => {
       at: "2026-07-23T00:00:00.000Z",
       reason: "Start persistence round-trip.",
     });
-    repository.saveStagingRevision({
+    await repository.saveStagingRevision({
       dossierId: "dossier-b16a",
       revision: 1,
       workflowState: workflow.state,
@@ -46,14 +47,14 @@ describe("versioned persistence boundary", () => {
       event: workflow.events[0]!,
     });
 
-    const history = repository.history("dossier-b16a");
+    const history = await repository.history("dossier-b16a");
     expect(history.staging[0]?.snapshot).toEqual(snapshot);
     expect(history.staging[0]?.snapshot).not.toBe(snapshot);
     expect(history.events).toHaveLength(1);
   });
 
-  it("publishes a later revision while retaining earlier staging and events", () => {
-    const repository = new MemoryDossierRepository();
+  it("publishes a later revision while retaining earlier staging and events", async () => {
+    const repository: DossierRepository = new MemoryDossierRepository();
     const start = startWorkflow({
       subjectId: "dossier-b16a",
       eventId: "persistence-event-start",
@@ -61,7 +62,7 @@ describe("versioned persistence boundary", () => {
       at: "2026-07-23T00:00:00.000Z",
       reason: "Start persistence round-trip.",
     });
-    repository.saveStagingRevision({
+    await repository.saveStagingRevision({
       dossierId: "dossier-b16a",
       revision: 1,
       workflowState: start.state,
@@ -77,7 +78,7 @@ describe("versioned persistence boundary", () => {
       at: "2026-07-23T01:00:00.000Z",
       reason: "Review the persisted fixture.",
     });
-    repository.saveStagingRevision({
+    await repository.saveStagingRevision({
       dossierId: "dossier-b16a",
       revision: 2,
       workflowState: reviewed.state,
@@ -94,7 +95,7 @@ describe("versioned persistence boundary", () => {
       reason: "Send the fixture to owner release.",
       releasePacket: releasePacket(),
     });
-    repository.saveStagingRevision({
+    await repository.saveStagingRevision({
       dossierId: "dossier-b16a",
       revision: 3,
       workflowState: ownerRelease.state,
@@ -111,7 +112,7 @@ describe("versioned persistence boundary", () => {
       reason: "Publish the approved fixture.",
       releasePacket: releasePacket("approved"),
     });
-    const publishedRevision = repository.saveStagingRevision({
+    const publishedRevision = await repository.saveStagingRevision({
       dossierId: "dossier-b16a",
       revision: 4,
       workflowState: published.state,
@@ -120,7 +121,7 @@ describe("versioned persistence boundary", () => {
       createdAt: "2026-07-23T03:00:00.000Z",
       event: published.events.at(-1)!,
     });
-    repository.publish({
+    await repository.publish({
       dossierId: "dossier-b16a",
       revisionId: publishedRevision.id,
       snapshot,
@@ -128,14 +129,14 @@ describe("versioned persistence boundary", () => {
       publishedAt: "2026-07-23T03:00:00.000Z",
     });
 
-    const history = repository.history("dossier-b16a");
+    const history = await repository.history("dossier-b16a");
     expect(history.staging).toHaveLength(4);
     expect(history.events).toHaveLength(4);
     expect(history.publications).toHaveLength(1);
   });
 
-  it("rolls back by creating a new public version instead of deleting history", () => {
-    const repository = new MemoryDossierRepository();
+  it("rolls back by creating a new public version instead of deleting history", async () => {
+    const repository: DossierRepository = new MemoryDossierRepository();
     const start = startWorkflow({
       subjectId: "dossier-b16a",
       eventId: "persistence-event-start",
@@ -143,7 +144,7 @@ describe("versioned persistence boundary", () => {
       at: "2026-07-23T00:00:00.000Z",
       reason: "Start persistence round-trip.",
     });
-    const stagingOne = repository.saveStagingRevision({
+    const stagingOne = await repository.saveStagingRevision({
       dossierId: "dossier-b16a",
       revision: 1,
       workflowState: "published",
@@ -152,14 +153,14 @@ describe("versioned persistence boundary", () => {
       createdAt: "2026-07-23T00:00:00.000Z",
       event: { ...start.events[0]!, to: "published", reason: "Seed a public version." },
     });
-    const first = repository.publish({
+    const first = await repository.publish({
       dossierId: "dossier-b16a",
       revisionId: stagingOne.id,
       snapshot: { marker: "version-one" },
       publishedBy: owner.id,
       publishedAt: "2026-07-23T00:00:00.000Z",
     });
-    const stagingTwo = repository.saveStagingRevision({
+    const stagingTwo = await repository.saveStagingRevision({
       dossierId: "dossier-b16a",
       revision: 2,
       workflowState: "published",
@@ -168,7 +169,7 @@ describe("versioned persistence boundary", () => {
       createdAt: "2026-07-23T01:00:00.000Z",
       event: { ...start.events[0]!, id: "persistence-event-second", to: "published", reason: "Seed a second public version." },
     });
-    repository.publish({
+    await repository.publish({
       dossierId: "dossier-b16a",
       revisionId: stagingTwo.id,
       snapshot: { marker: "version-two" },
@@ -176,8 +177,8 @@ describe("versioned persistence boundary", () => {
       publishedAt: "2026-07-23T01:00:00.000Z",
     });
 
-    const rollback = repository.rollback("dossier-b16a", first.version, owner.id, "2026-07-23T02:00:00.000Z");
-    const history = repository.history("dossier-b16a");
+    const rollback = await repository.rollback("dossier-b16a", first.version, owner.id, "2026-07-23T02:00:00.000Z");
+    const history = await repository.history("dossier-b16a");
     expect(rollback.version).toBe(3);
     expect(rollback.rollbackOfVersion).toBe(1);
     expect(history.publications).toHaveLength(3);

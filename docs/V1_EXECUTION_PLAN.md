@@ -1,7 +1,7 @@
 # MotorLover v1 execution plan
 
-Status: approved product direction; WP‑01 through WP‑10 implemented; WP‑11 persistence foundation and WP‑12 review contracts in progress; WP‑13 adversarial review recorded; WP‑14 return-for-research packet prepared with blockers
-Last updated: 2026-07-23  
+Status: approved product direction; WP‑01 through WP‑10 implemented; WP‑11 migration, async persistence port, injected PostgreSQL adapter, import path, and memory acceptance slice complete, runtime driver wiring pending; WP‑12 review contracts and correction diffs complete; WP‑13 adversarial review materialized; WP‑14 owner packet prepared but awaiting blocker resolution and owner approval; Phase 5 learning/comparison surfaces complete; Phase 6 family-neutral research packets ready for source inventory; Phase 7 launch-hardening baseline implemented, browser review pending
+Last updated: 2026-07-24
 First reference dossier: Honda B16A
 
 This document is the self-contained source of truth for planning and delegated
@@ -732,6 +732,12 @@ Gate:
 - A non-engineer can understand the defining B16A concepts without leaving the
   site.
 
+Implementation note (2026-07-24): the public dossier now includes the
+interactive four-stroke cycle, selectable B16A anatomy, glossary, transparent
+1989/1991 comparison, and a rotary-specific learning path. The gate is covered
+by the public surface and contract tests; editorial review remains part of
+launch hardening.
+
 ### Phase 6: remaining pilot families
 
 Run the validated research and release workflow for:
@@ -745,6 +751,15 @@ Gate:
 - The ontology survives all four architectures without family-specific hacks in
   shared domain code.
 
+Implementation note (2026-07-24): shared pilot-family contracts and read-model
+scaffolds now represent Honda B-series, BMW S50/S54, Chevrolet LS Gen III/IV,
+and Mazda 13B across inline-four, inline-six, pushrod-V8, and rotary
+architectures. Each non-Honda family now has a bounded research packet with
+ontology checks, architecture vocabulary, and evidence checklists. Only the
+Honda B-series is an active reference; the other three remain explicitly
+marked research scaffolds until source inventories and dossiers run through
+the full workflow.
+
 ### Phase 7: launch hardening
 
 Deliver:
@@ -756,6 +771,13 @@ Deliver:
 - Metadata, structured data, social cards, sitemap, and robots policy.
 - Source-refresh and correction runbooks.
 - Backups and restore test.
+
+Implementation note (2026-07-24): the public baseline now includes `/browse`
+search and filters, skip links and explicit focus states, responsive catalog
+cards, metadata, JSON-LD, an Open Graph image route, sitemap, robots policy,
+performance/accessibility guidance, source-refresh and correction runbooks,
+and a deterministic backup/restore test. Cross-browser screen-reader and
+network-budget measurements remain release-review tasks.
 
 Gate:
 
@@ -1230,9 +1252,7 @@ Revisit these only after the B16A release workflow has been proven.
 
 ## 16. Immediate next action
 
-Begin with **WP-01 — Domain contracts**. In parallel only after its source
-contract is stable, assign **WP-02 — Source registry design**.
-
-Do not begin broad B16A extraction, database implementation, or the polished
-public page before the Phase 0 fixture demonstrates that the model can preserve
-variant context, conflicts, original ratings, applications, and calculations.
+Resolve the Phase 4 review blockers, wire the PostgreSQL adapter to a runtime
+driver, and run the B16A owner approval transition. In parallel, begin bounded
+source inventories for the three Phase 6 research scaffolds using the shared
+pilot-family contract.

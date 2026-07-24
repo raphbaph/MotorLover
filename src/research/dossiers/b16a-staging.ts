@@ -97,7 +97,11 @@ const stagedClaims = [
     subject: { kind: "entity", entityId: "engine-variant-honda-b16a" },
     predicate: "compression-ratio",
     value: { kind: "measurement", rawValue: "10.2", rawUnit: ":1", normalized: { value: 10.2, unit: "ratio" } },
-    qualifiers: [{ kind: "market", value: "Japan" }, { kind: "model-year", start: 1989, end: 1989 }],
+    qualifiers: [
+      { kind: "market", value: "Japan" },
+      { kind: "model-year", start: 1989, end: 1989 },
+      { kind: "custom", label: "source-context", value: "1989 Japanese Integra XSi launch table" },
+    ],
     provenance: sourceProvenance("source-honda-sports-drive-b16a-jp", "ja", [
       sourceLocator("table", "Spec table headed スペック（1989 インテグラ XSi）", "圧縮比 row; reopen page before release."),
     ]),
@@ -191,7 +195,7 @@ const stagedClaims = [
     subject: { kind: "entity", entityId: "engine-variant-honda-b16a" },
     predicate: "vtec-operation",
     value: { kind: "text", rawValue: "Hydraulically actuated pins join three rocker arms so the high-lift cam profile controls the valves." },
-    qualifiers: [{ kind: "market", value: "Japan" }, { kind: "engine-speed", rpm: 4800 }],
+    qualifiers: [{ kind: "market", value: "Japan" }],
     provenance: sourceProvenance("source-honda-b16a-en", "en", [
       sourceLocator("section", "VTEC—How It Works", "Low-rpm and high-rpm operation paragraphs; switching range is stated later in the section."),
     ]),
@@ -205,13 +209,16 @@ const stagedClaims = [
     subject: { kind: "entity", entityId: "engine-variant-honda-b16a" },
     predicate: "vtec-switch-range",
     value: { kind: "measurement", rawValue: "4,800–5,200", rawUnit: "rpm" },
-    qualifiers: [{ kind: "market", value: "Japan" }],
+    qualifiers: [
+      { kind: "market", value: "Japan" },
+      { kind: "test-condition", value: "ECU senses engine speed, engine load, and vehicle speed" },
+    ],
     provenance: sourceProvenance("source-honda-b16a-en", "en", [
       sourceLocator("section", "VTEC—How It Works", "Paragraph beginning 'Switching between cam profiles...' reports an approximate range."),
     ]),
     workflowState: "research-assembly",
     publicEvidenceState: "approximate",
-    reviewNotes: ["The source presents this as an operating range, not a universal fixed threshold."],
+    reviewNotes: ["The source presents this as an approximate operating range, not a universal fixed threshold; ECU conditions include engine speed, engine load, and vehicle speed."],
     audit,
   }),
   stageClaim({

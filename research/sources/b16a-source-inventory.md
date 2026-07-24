@@ -1,6 +1,6 @@
 # B16A source inventory (WP‑03)
 
-Compiled 2026-07-23. This is a research map, not a set of approved claims.
+Compiled 2026-07-24. This is a research map, not a set of approved claims.
 Every source listed here has a registered record in
 [`src/research/sources/registry.ts`](../../src/research/sources/registry.ts).
 
@@ -9,7 +9,7 @@ Every source listed here has a registered record in
 | Dossier question | Strong starting sources | Market/context | Current coverage | Gap before publication |
 | --- | --- | --- | --- | --- |
 | Hero identity and why it matters | `source-honda-b16a-en`, `source-honda-sports-drive-b16a-jp`, `source-honda-vtec-1989` | Japan / global history | Good primary narrative coverage | Reopen exact passages and separate retrospective framing from contemporaneous evidence |
-| At-a-glance specifications | `source-honda-sports-drive-b16a-jp`, `source-honda-b16a-ja` | 1989 Japanese Integra | Strong lead; exact table locator still pending | Confirm original rating standard and torque units in a second source |
+| At-a-glance specifications | `source-honda-sports-drive-b16a-jp`, `source-honda-b16a-ja`, `source-automotive-engineering-b16a-1989` | 1989 Japanese Integra | Strong official table lead; period trade reprint corroborates the 10.2:1 launch context | Reopen the original Automotive Engineering issue and confirm rating-standard language before approval |
 | Why Honda built it | `source-honda-vtec-1989`, `source-honda-engine-history-60-years`, `source-jsae-engine-review-vtec` | Global / Japan | Good historical coverage | Add a contemporaneous engineering or corporate source for the development problem |
 | How VTEC works | `source-jstage-vtec-mechanism-1989`, `source-honda-vtec-1989`, `source-honda-b16a-en` | Japanese primary mechanism + Honda history | Strong mechanism leads | Reopen figures/pages; do not reproduce protected figures; create reviewed original diagram |
 | Architecture and materials | `source-honda-sports-drive-b16a-jp`, `source-del-sol-shop-manual-1994-mirror` | Japan / US | Partial | Need factory technical pages or manual locators for lubrication, cooling, and material details |
@@ -24,6 +24,8 @@ Every source listed here has a registered record in
 
 - A reopened contemporaneous Japanese brochure, homologation record, or factory
   technical document for the 1989 Integra XSi rating and equipment context.
+- The original publication chain for `source-automotive-engineering-b16a-1989`;
+  its reprint is useful corroboration but is not yet an approved source.
 - A direct US-market primary or government record for the 1994 del Sol VTEC
   B16A3 application, output standard, torque, and test conditions.
 - A rights-safe, reopenable mechanism reference sufficient to independently

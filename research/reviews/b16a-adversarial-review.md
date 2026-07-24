@@ -1,6 +1,6 @@
 # B16A adversarial review — WP-13
 
-Review date: 2026-07-23  
+Review date: 2026-07-24
 Reviewer: independent review pass (no authorship role)  
 Input: `validatedB16aStagingDossier`, the B16A source registry, the WP-10
 visual handoff, and the current calculation/read-model contracts.
@@ -20,18 +20,21 @@ technical/media sources still prevent a clean release packet.
 ### F-01 — Compression ratio is context-conflicted (major / release blocker)
 
 The Japanese Honda B16A application page lists **10.2:1** for the 1989 Integra
-XSi launch table. Honda's newer global B16A history page describes the B16A as
+XSi launch table. A period *Automotive Engineering* reprint also reports
+10.2:1 in the same launch context, strengthening that value as a scoped
+corroboration. Honda's newer global B16A history page describes the B16A as
 having a **10.5:1** compression ratio in its later technology/specification
-discussion. The staging dossier currently preserves the 10.2 value but does not
-yet register this cross-page conflict.
+discussion. The staging dossier preserves both values, but the family-level
+scope of the 10.5 summary is still unresolved.
 
 **Proposed correction:** retain `10.2:1` only as a Japan, 1989, Integra XSi
-claim; add a conflict record for the 10.5:1 global value; do not display an
-unqualified B16A-family compression ratio until the revision/application scope
-is resolved.
+claim with the period article as a lead corroboration; disclose the 10.5:1
+global value as a separate context; do not display an unqualified B16A-family
+compression ratio until the revision/application scope is resolved.
 
 **Release effect:** blocker for any public paragraph that generalizes the
-compression ratio; the rest of the dossier can remain in research assembly.
+compression ratio without context; scoped 10.2:1 launch prose can remain
+disclosed in research assembly.
 
 ### F-02 — Civic application dates are grouping-dependent (moderate / disclosed)
 
@@ -116,14 +119,16 @@ creator, license, attribution, and permitted uses are recorded per asset.
 | `source-honda-b16a-ja` — Honda Global Japanese page | Japanese mechanism and launch/application sections | Corroborates the low/high states, three-lobe arrangement, and 1989 CR-X/Civic launch grouping. |
 | `source-honda-vtec-1989` — Honda Heritage | Development history and target-setting chapters | Supports the low/high-rpm problem, switchable cam-follower concept, hydraulic selector pin, 160 PS/8,000 rpm development target, and 40% inertial-force concern. |
 | `source-jstage-vtec-mechanism-1989` — J-STAGE | Article metadata and publication details | Confirms a contemporaneous professional mechanism paper; full text/figures remain rights-gated and were not copied into the dossier. |
+| `source-automotive-engineering-b16a-1989` — *Automotive Engineering* period reprint | Opening B16A specification paragraphs | Corroborates 10.2:1 and 120 kW JIS net in the 1989 launch context; the original issue/publication chain and reuse terms remain unresolved. |
 | `source-epa-compliance-data` — US EPA | Compliance and fuel-economy portal | Confirms the correct government data entry point; no B16A3 record was treated as reopened evidence in this pass. |
 | `source-nhtsa-vpic-api` — NHTSA vPIC | API documentation | Useful for vehicle identity discovery, but not sufficient by itself for the staged pre-1995 B16A3 claims. |
 
 ## Contradictory-evidence search log
 
 1. Compared the home-market Japanese specification table with Honda's newer
-   global technology history: the only material core-spec conflict found was
-   10.2:1 versus 10.5:1 compression ratio (F-01).
+   global technology history and a period *Automotive Engineering* reprint: the
+   period source corroborates 10.2:1 in the launch context, but the material
+   family-level conflict remains 10.2:1 versus 10.5:1 (F-01).
 2. Compared the two Honda application histories: Civic/CR-X introduction dates
    differ because the pages use different market and grouping scopes (F-02).
 3. Rechecked the mechanism wording in both Honda-language pages: no
@@ -138,9 +143,11 @@ creator, license, attribution, and permitted uses are recorded per asset.
 
 ## Correction queue for WP-12
 
-- Add a compression-ratio conflict preserving both original values and their
-  source/application contexts.
-- Add control-condition qualifiers to the VTEC switch-range claim.
+- Preserve the compression-ratio conflict with both original values and their
+  source/application contexts (applied in the staging dossier and release
+  packet).
+- Add control-condition qualifiers to the VTEC switch-range claim (applied in
+  the staging claim, read model, and public mechanism note).
 - Add the manual-transmission qualifier to the launch torque display.
 - Keep US B16A3 applications and output in `Unknown` until a matched primary
   record is reopened.
@@ -148,7 +155,8 @@ creator, license, attribution, and permitted uses are recorded per asset.
 
 ## Remaining blockers
 
-- Unqualified compression-ratio prose must not publish.
+- Unqualified family-level compression-ratio prose must not publish; the
+  10.2:1 value remains scoped to the 1989 Japanese Integra XSi launch context.
 - US B16A3 application/output remains unverified.
 - Any required documentary image still needs per-asset rights clearance.
 
@@ -159,5 +167,6 @@ creator, license, attribution, and permitted uses are recorded per asset.
 - https://global.honda/jp/tech/engine/car/B16A_integra_vtec/
 - https://global.honda/en/heritage/episodes/1989vtecengine.html
 - https://www.jstage.jst.go.jp/article/jjspe1986/55/5/55_5_798/_article/-char/en
+- https://dwolsten.tripod.com/articles/aug89.html
 - https://www.epa.gov/compliance-and-fuel-economy-data
 - https://vpic.nhtsa.dot.gov/api/

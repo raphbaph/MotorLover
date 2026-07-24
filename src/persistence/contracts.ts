@@ -53,4 +53,44 @@ export type PersistenceSnapshot = {
   publications: readonly PublicationVersion[];
 };
 
+export class PersistenceConflictError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "PersistenceConflictError";
+  }
+}
+
+export type DossierIdentity = {
+  id: string;
+  subjectEntityId: string;
+  slug: string;
+  title: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type SqlQueryResult<Row> = { rows: readonly Row[] };
+
+export type PostgresExecutor = {
+  query<Row = Record<string, unknown>>(
+    text: string,
+    values?: readonly unknown[],
+  ): Promise<SqlQueryResult<Row>>;
+};
+
+export type PostgresDatabase = {
+  transaction<T>(work: (executor: PostgresExecutor) => Promise<T>): Promise<T>;
+};
+
+/**
+ * The persistence port is async even for the memory adapter so the future
+ * PostgreSQL implementation cannot introduce a second calling convention.
+ */
+export type DossierRepository = {
+  saveStagingRevision(input: StagingRevisionInput): Promise<DossierRevision>;
+  publish(input: PublicationInput): Promise<PublicationVersion>;
+  rollback(dossierId: string, version: number, publishedBy: string, publishedAt: string): Promise<PublicationVersion>;
+  history(dossierId: string): Promise<PersistenceSnapshot>;
+};
+
 export const workflowStateLabel = (state: WorkflowState) => state.replaceAll("-", " ");

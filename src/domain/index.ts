@@ -8,3 +8,6 @@ export * from "./release-packets";
 export * from "./reviews";
 export * from "./sources";
 export * from "./workflow";
+export * from "./learning";
+export * from "./pilot-families";
+export * from "./catalog";

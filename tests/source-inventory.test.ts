@@ -4,7 +4,7 @@ import { b16aSourceInventory, sourceInventorySchema } from "../src/research/sour
 
 describe("B16A source inventory", () => {
   it("keeps seed sources and bounded candidates in one registered inventory", () => {
-    expect(b16aSourceInventory.entries).toHaveLength(14);
+    expect(b16aSourceInventory.entries).toHaveLength(15);
     expect(b16aSourceInventory.entries.filter((entry) => entry.status === "approved-seed")).toHaveLength(7);
     expect(b16aSourceInventory.entries.every((entry) => entry.record.source.id.length > 0)).toBe(true);
   });
@@ -28,5 +28,15 @@ describe("B16A source inventory", () => {
 
     expect(jstage?.status).toBe("rights-review-required");
     expect(brochure?.record.rightsAssessment.mediaUse).toBe("permission-required");
+  });
+
+  it("keeps period corroboration marked as a lead until its source chain is reopened", () => {
+    const automotiveEngineering = b16aSourceInventory.entries.find(
+      (entry) => entry.record.source.id === "source-automotive-engineering-b16a-1989",
+    );
+
+    expect(automotiveEngineering?.record.source.publicationDate).toBe("1989-08-01");
+    expect(automotiveEngineering?.status).toBe("lead-needs-reopen");
+    expect(automotiveEngineering?.record.rightsAssessment.status).toBe("unknown");
   });
 });

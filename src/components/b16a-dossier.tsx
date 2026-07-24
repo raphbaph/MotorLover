@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 
+import { LearningExplorer } from "./learning-explorer";
+import { b16aAnatomy, b16aComparison, b16aFourStrokeCycle, b16aGlossary, phaseSixFamilies, phaseSixResearchPackets, rotaryLearningPath } from "../read-model/learning";
 import type { B16aReadModel } from "../read-model/b16a";
 
 type MechanismMode = "low" | "high";
@@ -17,7 +19,7 @@ const mechanismStates: Record<
 > = {
   low: {
     label: "Low-lift state",
-    threshold: "Below the switch window",
+    threshold: "Below the approximate switch window",
     caption: "Outer low-lift profiles operate the valves; the center lobe spins in lost motion.",
     points: [
       { label: "Valve control", value: "Outer low-lift lobes" },
@@ -26,7 +28,7 @@ const mechanismStates: Record<
   },
   high: {
     label: "High-lift state",
-    threshold: "Approx. 4,800–5,200 rpm window",
+    threshold: "Approx. 4,800–5,200 rpm · conditional",
     caption: "Hydraulic pins join the rocker arms; the center high-lift profile takes control.",
     points: [
       { label: "Valve control", value: "Center high-lift lobe" },
@@ -159,8 +161,24 @@ function MechanismVisual() {
 }
 
 export function B16ADossier({ model }: { model: B16aReadModel }) {
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: model.title,
+    description: model.dek,
+    inLanguage: "en",
+    isAccessibleForFree: true,
+    about: {
+      "@type": "Thing",
+      name: "Honda B16A",
+    },
+    citation: model.sources.filter((source) => source.url).map((source) => source.url),
+  };
+
   return (
-    <main>
+    <main id="content">
+      <a className="skip-link" href="#at-a-glance">Skip to dossier content</a>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <header className="site-header">
         <a className="wordmark" href="#top" aria-label="MotorLover home">
           <span className="wordmark-mark">M</span>
@@ -168,7 +186,10 @@ export function B16ADossier({ model }: { model: B16aReadModel }) {
         </a>
         <nav className="site-nav" aria-label="Primary navigation">
           <a href="#at-a-glance">The dossier</a>
+          <a href="/browse">Browse</a>
           <a href="#applications">Applications</a>
+          <a href="#learning">Learn</a>
+          <a href="#compare">Compare</a>
           <a href="#conflicts">Review</a>
           <a href="#sources">Sources</a>
         </nav>
@@ -262,7 +283,7 @@ export function B16ADossier({ model }: { model: B16aReadModel }) {
             <p className="section-lead">Not a magic button. A hydraulic decision about which cam profile gets to speak.</p>
           </div>
           <MechanismVisual />
-          <div className="mechanism-footnote"><span>Source-backed explanation</span><span>Approx. switch range: 4,800–5,200 rpm <EvidenceTag state="approximate" /></span></div>
+          <div className="mechanism-footnote"><span>Source-backed explanation</span><span>Approx. switch range: 4,800–5,200 rpm · ECU also considers load + vehicle speed <EvidenceTag state="approximate" /></span></div>
         </section>
 
         <section className="architecture-section dossier-section" id="architecture" aria-labelledby="architecture-title">
@@ -341,6 +362,16 @@ export function B16ADossier({ model }: { model: B16aReadModel }) {
           <div className="variant-heading"><div><p className="eyebrow"><span>10</span> Boundaries</p><h2 id="variants-title">Variant map</h2></div><p>Official codes matter. A new trim does not.</p></div>
           <div className="variant-list">{model.variants.map((variant) => <article className="variant-row" key={variant.id}><div className="variant-code">{variant.code}</div><div className="variant-name"><h3>{variant.label}</h3><p>{variant.boundaryNote}</p></div><span className="variant-arrow">→</span></article>)}</div>
         </section>
+
+        <LearningExplorer
+          cycle={b16aFourStrokeCycle}
+          anatomy={b16aAnatomy}
+          glossary={b16aGlossary}
+          comparison={b16aComparison}
+          rotaryPath={rotaryLearningPath}
+          families={phaseSixFamilies}
+          researchPackets={phaseSixResearchPackets}
+        />
 
         <SourceDrawer model={model} />
 

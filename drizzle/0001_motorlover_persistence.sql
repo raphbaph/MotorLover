@@ -40,6 +40,8 @@ CREATE TABLE IF NOT EXISTS motorlover_workflow_events (
     'published', 'returned-for-research', 'rejected'
   )),
   actor_id TEXT NOT NULL,
+  actor_display_name TEXT NOT NULL,
+  actor_role TEXT NOT NULL CHECK (actor_role IN ('researcher', 'reviewer', 'owner', 'system')),
   reason TEXT NOT NULL,
   occurred_at TIMESTAMPTZ NOT NULL
 );

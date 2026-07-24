@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { claimValueSchema } from "./claims";
+import { claimQualifierSchema, claimValueSchema } from "./claims";
 import { actorSchema, claimIdSchema, identifierSchema, sourceIdSchema, timestampSchema, type Actor } from "./common";
 
 export const reviewSeveritySchema = z.enum(["blocker", "major", "moderate", "minor", "info"]);
@@ -43,6 +43,8 @@ export const reviewDiffSchema = z.object({
   claimId: claimIdSchema,
   originalValue: claimValueSchema,
   correctedValue: claimValueSchema,
+  originalQualifiers: z.array(claimQualifierSchema).default([]),
+  correctedQualifiers: z.array(claimQualifierSchema).default([]),
   reason: z.string().trim().min(1),
   actor: actorSchema,
   createdAt: timestampSchema,

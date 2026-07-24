@@ -19,11 +19,23 @@ describe("B16A staging dossier", () => {
     const torque = validatedB16aStagingDossier.claims.find(
       (claim) => claim.id === "claim-b16a-rated-torque-japan-1989-staged",
     );
+    const switchRange = validatedB16aStagingDossier.claims.find(
+      (claim) => claim.id === "claim-b16a-vtec-switch-range",
+    );
 
     expect(power?.value.rawUnit).toBe("PS");
     expect(power?.qualifiers).toContainEqual({ kind: "engine-speed", rpm: 7600 });
     expect(torque?.value.rawUnit).toBe("kgm");
     expect(torque?.qualifiers).toContainEqual({ kind: "engine-speed", rpm: 7000 });
+    expect(switchRange?.qualifiers).toContainEqual({
+      kind: "test-condition",
+      value: "ECU senses engine speed, engine load, and vehicle speed",
+    });
+    expect(validatedB16aStagingDossier.claims.find((claim) => claim.id === "claim-b16a-compression-ratio-japan-1989")?.qualifiers).toContainEqual({
+      kind: "custom",
+      label: "source-context",
+      value: "1989 Japanese Integra XSi launch table",
+    });
   });
 
   it("keeps unresolved source conflicts and unknowns visible", () => {

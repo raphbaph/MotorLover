@@ -1,7 +1,9 @@
 import {
   dossierRevisionSchema,
+  PersistenceConflictError,
   persistenceEventSchema,
   publicationVersionSchema,
+  type DossierRepository,
   type DossierRevision,
   type PersistenceEvent,
   type PersistenceSnapshot,
@@ -10,21 +12,14 @@ import {
   type StagingRevisionInput,
 } from "./contracts";
 
-export class PersistenceConflictError extends Error {
-  constructor(message: string) {
-    super(message);
-    this.name = "PersistenceConflictError";
-  }
-}
-
 const copy = <T>(value: T): T => structuredClone(value);
 
-export class MemoryDossierRepository {
+export class MemoryDossierRepository implements DossierRepository {
   private readonly staging = new Map<string, DossierRevision[]>();
   private readonly events = new Map<string, PersistenceEvent[]>();
   private readonly publications = new Map<string, PublicationVersion[]>();
 
-  saveStagingRevision(input: StagingRevisionInput): DossierRevision {
+  async saveStagingRevision(input: StagingRevisionInput): Promise<DossierRevision> {
     const existing = this.staging.get(input.dossierId) ?? [];
     const expectedRevision = (existing.at(-1)?.revision ?? 0) + 1;
     if (input.revision !== expectedRevision) {
@@ -54,7 +49,7 @@ export class MemoryDossierRepository {
     return copy(revision);
   }
 
-  publish(input: PublicationInput): PublicationVersion {
+  async publish(input: PublicationInput): Promise<PublicationVersion> {
     const staging = this.staging.get(input.dossierId) ?? [];
     const revision = staging.find((candidate) => candidate.id === input.revisionId);
     if (!revision) {
@@ -81,7 +76,7 @@ export class MemoryDossierRepository {
     return copy(version);
   }
 
-  rollback(dossierId: string, version: number, publishedBy: string, publishedAt: string): PublicationVersion {
+  async rollback(dossierId: string, version: number, publishedBy: string, publishedAt: string): Promise<PublicationVersion> {
     const existing = this.publications.get(dossierId) ?? [];
     const target = existing.find((candidate) => candidate.version === version);
     if (!target) throw new PersistenceConflictError(`Cannot rollback missing publication version ${version}.`);
@@ -95,7 +90,7 @@ export class MemoryDossierRepository {
     });
   }
 
-  history(dossierId: string): PersistenceSnapshot {
+  async history(dossierId: string): Promise<PersistenceSnapshot> {
     return {
       staging: copy(this.staging.get(dossierId) ?? []),
       events: copy(this.events.get(dossierId) ?? []),
