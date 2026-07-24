@@ -1,6 +1,6 @@
 # MotorLover v1 execution plan
 
-Status: approved product direction; WP‑01 through WP‑10 implemented; WP‑11 migration, async persistence port, injected PostgreSQL adapter, import path, and memory acceptance slice complete, runtime driver wiring pending; WP‑12 review contracts and correction diffs complete; WP‑13 adversarial review materialized; WP‑14 owner packet prepared but awaiting blocker resolution and owner approval; Phase 5 learning/comparison surfaces complete; Phase 6 family-neutral research packets ready for source inventory; Phase 7 launch-hardening baseline implemented, browser review pending
+Status: approved product direction; WP‑01 through WP‑10 implemented; WP‑11 migration, async persistence port, injected PostgreSQL adapter, import path, and memory acceptance slice complete, runtime driver wiring pending; WP‑12 review contracts and correction diffs complete; WP‑13 adversarial review materialized; WP‑14 owner packet prepared but awaiting blocker resolution and owner approval; Phase 5 learning/comparison surfaces complete; Phase 6 family-neutral research packets ready for source inventory; Phase 7 launch hardening complete for the current static release, with future browser-matrix reruns required after visual changes
 Last updated: 2026-07-24
 First reference dossier: Honda B16A
 
@@ -772,12 +772,13 @@ Deliver:
 - Source-refresh and correction runbooks.
 - Backups and restore test.
 
-Implementation note (2026-07-24): the public baseline now includes `/browse`
+Implementation note (2026-07-24): the public release now includes `/browse`
 search and filters, skip links and explicit focus states, responsive catalog
 cards, metadata, JSON-LD, an Open Graph image route, sitemap, robots policy,
 performance/accessibility guidance, source-refresh and correction runbooks,
-and a deterministic backup/restore test. Cross-browser screen-reader and
-network-budget measurements remain release-review tasks.
+and a deterministic backup/restore test. The static audit has no critical or
+high-severity findings; the documented browser matrix is the repeatable check
+for future visual changes.
 
 Gate:
 

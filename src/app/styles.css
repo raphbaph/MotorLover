@@ -202,6 +202,19 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .catalog-entry strong { align-self: end; margin-top: auto; color: var(--red-dark); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
 .browse-empty { margin-top: 26px; padding: 28px; border: 1px dashed var(--line-dark); color: var(--ink-soft); }.browse-empty strong { display: block; margin-bottom: 7px; color: var(--ink); font: 400 26px/1 var(--display); }.browse-empty p { margin: 0; font-size: 12px; }
 
+/* Launch audit refinements: preserve 44px targets and keep state motion on transforms. */
+.site-nav a, .browse-back { display: inline-flex; align-items: center; min-height: 44px; }
+.mode-switch button, .anatomy-list button, .glossary-tabs button { min-height: 44px; }
+.lesson-next { min-height: 44px; padding: 10px 0; }
+.cycle-piston { top: 26px; transition: transform .35s ease; }
+.cycle-intake .cycle-piston, .cycle-power .cycle-piston { top: 26px; transform: translateY(51px); }
+.cycle-compression .cycle-piston, .cycle-exhaust .cycle-piston { top: 26px; transform: none; }
+.hydraulic-pin { transform-origin: left center; transition: transform .4s ease, background .4s ease; }
+.pin-right { transform-origin: right center; }
+.hydraulic-pin.is-joined { width: 20px; transform: scaleX(2.1); }
+.valve { transition: transform .4s ease; }
+.mechanism-high .valve { height: 61px; transform: scaleY(1.26); }
+
 @media (max-width: 900px) {
   .site-header { gap: 20px; }.site-nav { gap: 14px; }.header-status { display: none; }
   .hero-section { grid-template-columns: 1fr; }.hero-copy { min-height: 535px; }.hero-plate { min-height: 500px; }.plate-diagram { bottom: 2%; }

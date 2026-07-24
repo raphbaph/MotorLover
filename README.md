@@ -56,5 +56,6 @@ Key artifacts:
 - [Pilot research packets](src/research/pilots/research-packets.ts)
 - [Browse catalog](src/read-model/catalog.ts)
 - [Launch hardening runbooks](docs/SOURCE_REFRESH_RUNBOOK.md)
+- [Phase 7 audit](docs/PHASE7_AUDIT.md)
 - [Domain glossary](docs/DOMAIN_GLOSSARY.md)
 - [Domain decisions](docs/DECISIONS.md)
